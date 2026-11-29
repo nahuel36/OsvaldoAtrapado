@@ -132,6 +132,16 @@ offset_bottom = 222.0
 text = "5"
 flat = false
 
+[node name="MenuButton6" type="MenuButton" parent="Panel/LevelsButtons" unique_id=1605106827]
+visible = false
+layout_mode = 0
+offset_left = 561.0
+offset_top = 159.0
+offset_right = 616.0
+offset_bottom = 219.0
+text = "6"
+flat = false
+
 [node name="Exit" type="MenuButton" parent="Panel" unique_id=648013183]
 layout_mode = 1
 anchors_preset = -1
