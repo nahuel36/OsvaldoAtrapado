@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://cux2vdviwqdty"]
 
-[ext_resource type="Texture2D" uid="uid://df01a0nhrbv4e" path="res://assets/osvaldo/ui/Screens/GANASTE.png" id="1_poina"]
+[ext_resource type="Texture2D" uid="uid://nwtpcmmt8wwf" path="res://assets/osvaldo/Backgrounds/summer 1/Summer1.png" id="2_eda2d"]
+[ext_resource type="Texture2D" uid="uid://b7v82qsif15fo" path="res://assets/osvaldo/Osvaldo/Character Assets/idle-Sheet.png" id="2_vakx8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2mbg"]
+atlas = ExtResource("2_vakx8")
+region = Rect2(5, 1, 23, 31)
 
 [node name="Fin" type="Control" unique_id=429330582]
 layout_mode = 3
@@ -10,7 +15,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1333558277]
-position = Vector2(569, 301)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=454080564]
 scale = Vector2(0.6097152, 0.612337)
-texture = ExtResource("1_poina")
+zoom = Vector2(2, 2)
+
+[node name="Orig" type="Sprite2D" parent="." unique_id=656331523]
+position = Vector2(-2, -5)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_eda2d")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1084506532]
+position = Vector2(-223.25, 104.49999)
+scale = Vector2(1.5, 1.4516133)
+texture = SubResource("AtlasTexture_e2mbg")
