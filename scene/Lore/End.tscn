@@ -2,10 +2,298 @@
 
 [ext_resource type="Texture2D" uid="uid://nwtpcmmt8wwf" path="res://assets/osvaldo/Backgrounds/summer 1/Summer1.png" id="2_eda2d"]
 [ext_resource type="Texture2D" uid="uid://b7v82qsif15fo" path="res://assets/osvaldo/Osvaldo/Character Assets/idle-Sheet.png" id="2_vakx8"]
+[ext_resource type="Script" uid="uid://dsg53kyfhj01l" path="res://scripts/osvaldo_cutscene.gd" id="2_yeel7"]
+[ext_resource type="Texture2D" uid="uid://bp7fbsq7mgj37" path="res://assets/osvaldo/Osvaldo/Character Assets/walk-Sheet.png" id="3_vakx8"]
+[ext_resource type="Texture2D" uid="uid://cv7q7kt655idq" path="res://assets/osvaldo/Osvaldo/Character Assets/saltar-Sheet.png" id="4_rxyob"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_e2mbg"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wq61u"]
+size = Vector2(16, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7r1y"]
 atlas = ExtResource("2_vakx8")
-region = Rect2(5, 1, 23, 31)
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74rvd"]
+atlas = ExtResource("2_vakx8")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrnr2"]
+atlas = ExtResource("2_vakx8")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iai5y"]
+atlas = ExtResource("2_vakx8")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3ti7"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(0, 0, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hguk5"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(28, 0, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ii5f3"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(56, 0, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_genyd"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(0, 36, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lel61"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(28, 36, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4olh"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(56, 36, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnw0x"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(0, 72, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67le1"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(28, 72, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3eq8"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(28, 72, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6u56u"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(0, 72, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8c6gx"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(56, 36, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnra3"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(28, 36, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmnk1"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(0, 36, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4adb"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(56, 0, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6xqw"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(28, 0, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npxul"]
+atlas = ExtResource("4_rxyob")
+region = Rect2(0, 0, 28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ysmg"]
+atlas = ExtResource("3_vakx8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7w6n"]
+atlas = ExtResource("3_vakx8")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnxv8"]
+atlas = ExtResource("3_vakx8")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76ott"]
+atlas = ExtResource("3_vakx8")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_semkw"]
+atlas = ExtResource("3_vakx8")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2lk0w"]
+atlas = ExtResource("3_vakx8")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7j5g0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t7r1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74rvd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrnr2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iai5y")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_o3ti7")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_hguk5")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ii5f3")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_genyd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lel61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4olh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pnw0x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67le1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3eq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6u56u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8c6gx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnra3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmnk1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4adb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6xqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npxul")
+}],
+"loop": 2,
+"name": &"jump",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ysmg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7w6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lnxv8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76ott")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_semkw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2lk0w")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 25.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_yeel7"]
+font_size = 64
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_ecuel"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Osvaldo_cutscene:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-283, 99)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Osvaldo_cutscene/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["al fin en casa"]
+}
+
+[sub_resource type="Animation" id="Animation_yeel7"]
+resource_name = "end_cutscene"
+length = 2.6
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Osvaldo_cutscene")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.099999994, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"move_to_right"
+}, {
+"args": [],
+"method": &"stop_move"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Osvaldo_cutscene:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-400, 99), Vector2(-208.44, 99)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Osvaldo_cutscene/Label:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.06666667, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": ["", "al fin en casa"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rxyob"]
+_data = {
+&"RESET": SubResource("Animation_ecuel"),
+&"end_cutscene": SubResource("Animation_yeel7")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eda2d"]
+size = Vector2(540, 59)
 
 [node name="Fin" type="Control" unique_id=429330582]
 layout_mode = 3
@@ -19,12 +307,53 @@ grow_vertical = 2
 scale = Vector2(0.6097152, 0.612337)
 zoom = Vector2(2, 2)
 
-[node name="Orig" type="Sprite2D" parent="." unique_id=656331523]
+[node name="Background" type="Sprite2D" parent="." unique_id=656331523]
 position = Vector2(-2, -5)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_eda2d")
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1084506532]
-position = Vector2(-223.25, 104.49999)
+[node name="Osvaldo_cutscene" type="CharacterBody2D" parent="." unique_id=686732262]
+position = Vector2(-283, 99)
 scale = Vector2(1.5, 1.4516133)
-texture = SubResource("AtlasTexture_e2mbg")
+collision_layer = 2
+script = ExtResource("2_yeel7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Osvaldo_cutscene" unique_id=655542551]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_wq61u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Osvaldo_cutscene" unique_id=775964647]
+sprite_frames = SubResource("SpriteFrames_7j5g0")
+animation = &"move"
+autoplay = "idle"
+
+[node name="Label" type="Label" parent="Osvaldo_cutscene" unique_id=1125964214]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -183.33333
+offset_top = -50.977764
+offset_right = 1273.6666
+offset_bottom = 128.02223
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+size_flags_horizontal = 4
+text = "al fin en casa"
+label_settings = SubResource("LabelSettings_yeel7")
+horizontal_alignment = 1
+
+[node name="Cutscene" type="AnimationPlayer" parent="." unique_id=1127667294]
+libraries/ = SubResource("AnimationLibrary_rxyob")
+autoplay = &"end_cutscene"
+
+[node name="Platform" type="StaticBody2D" parent="." unique_id=1755461491]
+position = Vector2(-239, 156)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=592283264]
+position = Vector2(-112, 0)
+shape = SubResource("RectangleShape2D_eda2d")
