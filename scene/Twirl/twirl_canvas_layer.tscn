@@ -5,14 +5,16 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uu2xp"]
 shader = ExtResource("1_2k015")
-shader_parameter/swirl_center = Vector2(0.75, 0.5)
+shader_parameter/swirl_centers = PackedVector2Array(0, 0, 0, 0, 0, 0)
+shader_parameter/swirl_count = 0
 shader_parameter/viewport_size = Vector2(1152, 648)
 shader_parameter/swirl_radius = 200.0
 shader_parameter/twist_strength = 3.884
 shader_parameter/effect_amount = 0.6670000316825
 
-[node name="TwirlCanvas" type="CanvasLayer" unique_id=1695600432]
+[node name="TwirlCanvas" type="CanvasLayer" unique_id=1695600432 node_paths=PackedStringArray("color_rect")]
 script = ExtResource("2_6a8d4")
+color_rect = NodePath("ColorRect")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1163652591]
 texture_repeat = 2

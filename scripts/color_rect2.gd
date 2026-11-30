@@ -1,29 +1,42 @@
+extends Node
 
-extends CanvasLayer
+@export var color_rect:ColorRect
 
-@onready var color_rect: ColorRect = $ColorRect
-@export var swirl_portal: Marker2D
-var mat:ShaderMaterial;
+const MAX_PORTALS: int = 3
+
+@export var swirl_portals: Array[Marker2D]
 
 func _process(_delta: float) -> void:
-	mat = color_rect.material
+	var mat := color_rect.material as ShaderMaterial
 
-	if mat == null or swirl_portal == null:
+	if mat == null:
 		return
 
-	# Convertimos la posición del portal del mundo
-	# a coordenadas del viewport.
-	var screen_position: Vector2 = (
-		get_viewport().get_canvas_transform()
-		* swirl_portal.global_position
-	)
+	var viewport_size := color_rect.get_viewport_rect().size
+	var canvas_transform := color_rect.get_viewport().get_canvas_transform()
 
-	mat.set_shader_parameter(
-		"swirl_center",
-		screen_position / color_rect.get_viewport_rect().size
-	)
+	var centers := PackedVector2Array()
+	centers.resize(MAX_PORTALS)
 
-	mat.set_shader_parameter(
-		"viewport_size",
-		color_rect.get_viewport_rect().size
-	)
+	var count: int = 0
+
+	for portal in swirl_portals:
+		if count >= MAX_PORTALS:
+			break
+
+		if not is_instance_valid(portal):
+			continue
+
+		if not portal.is_visible_in_tree():
+			continue
+
+		var screen_position: Vector2 = (
+			canvas_transform * portal.global_position
+		)
+
+		centers[count] = screen_position / viewport_size
+		count += 1
+
+	mat.set_shader_parameter("swirl_centers", centers)
+	mat.set_shader_parameter("swirl_count", count)
+	mat.set_shader_parameter("viewport_size", viewport_size)

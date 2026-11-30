@@ -79,8 +79,8 @@ script = ExtResource("13_genyd")
 [node name="KillZoneBottom" parent="." unique_id=1319863359 instance=ExtResource("15_t4olh")]
 position = Vector2(94, 77)
 
-[node name="TwirlCanvas" parent="." unique_id=1695600432 node_paths=PackedStringArray("swirl_portal") instance=ExtResource("13_t4olh")]
-swirl_portal = NodePath("../SwirlPortal")
+[node name="TwirlCanvas" parent="." unique_id=1695600432 node_paths=PackedStringArray("swirl_portals") instance=ExtResource("13_t4olh")]
+swirl_portals = [NodePath("../SwirlPortal")]
 
 [node name="SwirlPortal" parent="." unique_id=372844943 instance=ExtResource("12_genyd")]
 position = Vector2(0, 0)

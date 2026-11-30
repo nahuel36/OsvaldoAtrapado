@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://dsg53kyfhj01l" path="res://scripts/osvaldo_cutscene.gd" id="2_yeel7"]
 [ext_resource type="Texture2D" uid="uid://bp7fbsq7mgj37" path="res://assets/osvaldo/Osvaldo/Character Assets/walk-Sheet.png" id="3_vakx8"]
 [ext_resource type="Texture2D" uid="uid://cv7q7kt655idq" path="res://assets/osvaldo/Osvaldo/Character Assets/saltar-Sheet.png" id="4_rxyob"]
+[ext_resource type="PackedScene" uid="uid://d0utleta4gedu" path="res://scene/Twirl/twirl_canvas_layer.tscn" id="6_xf7ns"]
+[ext_resource type="PackedScene" uid="uid://cbax0ycjoxsxh" path="res://scene/Twirl/swirl_portal.tscn" id="7_jkx8x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wq61u"]
 size = Vector2(16, 30)
@@ -211,8 +213,11 @@ animations = [{
 
 [sub_resource type="LabelSettings" id="LabelSettings_yeel7"]
 font_size = 64
-outline_size = 10
+outline_size = 18
 outline_color = Color(0, 0, 0, 1)
+shadow_size = 27
+shadow_color = Color(0, 0, 0, 0.45882353)
+shadow_offset = Vector2(7, 7)
 
 [sub_resource type="Animation" id="Animation_ecuel"]
 length = 0.001
@@ -231,7 +236,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Osvaldo_cutscene/Label:text")
+tracks/1/path = NodePath("Osvaldo_cutscene/OsvaldoSay:text")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -240,10 +245,46 @@ tracks/1/keys = {
 "update": 1,
 "values": ["al fin en casa"]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwirlPortal:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SwirlPortal2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SwirlPortal3:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_yeel7"]
 resource_name = "end_cutscene"
-length = 2.6
+length = 22.133333
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -276,14 +317,62 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Osvaldo_cutscene/Label:text")
+tracks/2/path = NodePath("Osvaldo_cutscene/OsvaldoSay:text")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.06666667, 1.9666667),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0.06666667, 1.9666667, 3.6333334, 6.233333, 8.866667, 11.566667, 14, 15.566667, 17.5, 21.533333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": ["", "al fin en casa"]
+"values": ["", "
+
+al fin en casa", "no más 
+agujeros 
+negros", "como me
+hací­an doler 
+la cabeza", "espero no 
+verlos nunca
+más en mi vida", "
+
+¿¿¿QUE???               ", "bueno...", "al menos
+es solo
+uno", "AY NOO.....", "DIOS MIO"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SwirlPortal:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(11.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SwirlPortal2:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(17),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SwirlPortal3:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(21.266666),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rxyob"]
@@ -327,16 +416,16 @@ sprite_frames = SubResource("SpriteFrames_7j5g0")
 animation = &"move"
 autoplay = "idle"
 
-[node name="Label" type="Label" parent="Osvaldo_cutscene" unique_id=1125964214]
+[node name="OsvaldoSay" type="Label" parent="Osvaldo_cutscene" unique_id=1125964214]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -183.33333
-offset_top = -50.977764
-offset_right = 1273.6666
-offset_bottom = 128.02223
+offset_left = -171.04
+offset_top = -94.37775
+offset_right = 1285.96
+offset_bottom = 175.62225
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.25, 0.25)
@@ -348,6 +437,20 @@ horizontal_alignment = 1
 [node name="Cutscene" type="AnimationPlayer" parent="." unique_id=1127667294]
 libraries/ = SubResource("AnimationLibrary_rxyob")
 autoplay = &"end_cutscene"
+
+[node name="SwirlPortal" parent="." unique_id=372844943 instance=ExtResource("7_jkx8x")]
+visible = false
+
+[node name="SwirlPortal2" parent="." unique_id=1117101379 instance=ExtResource("7_jkx8x")]
+visible = false
+position = Vector2(182, 1)
+
+[node name="SwirlPortal3" parent="." unique_id=1000859410 instance=ExtResource("7_jkx8x")]
+visible = false
+position = Vector2(55, -31)
+
+[node name="TwirlCanvas" parent="." unique_id=1695600432 node_paths=PackedStringArray("swirl_portals") instance=ExtResource("6_xf7ns")]
+swirl_portals = [NodePath("../SwirlPortal"), NodePath("../SwirlPortal2"), NodePath("../SwirlPortal3")]
 
 [node name="Platform" type="StaticBody2D" parent="." unique_id=1755461491]
 position = Vector2(-239, 156)

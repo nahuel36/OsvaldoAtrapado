@@ -196,8 +196,8 @@ position = Vector2(194, -14)
 libraries/ = SubResource("AnimationLibrary_ws6cb")
 autoplay = &"move3"
 
-[node name="TwirlCanvas" parent="." unique_id=1695600432 node_paths=PackedStringArray("swirl_portal") instance=ExtResource("9_ws6cb")]
-swirl_portal = NodePath("../SwirlPortal")
+[node name="TwirlCanvas" parent="." unique_id=1695600432 node_paths=PackedStringArray("swirl_portals") instance=ExtResource("9_ws6cb")]
+swirl_portals = [NodePath("../SwirlPortal")]
 
 [node name="Label" type="Label" parent="." unique_id=1398297358]
 offset_left = -266.0

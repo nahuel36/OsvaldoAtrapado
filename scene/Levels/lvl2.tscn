@@ -137,8 +137,8 @@ label_settings = SubResource("LabelSettings_pue4x")
 [node name="SwirlPortal" parent="." unique_id=372844943 instance=ExtResource("8_8q3du")]
 position = Vector2(10, 20)
 
-[node name="TwirlCanvas" parent="." unique_id=1695600432 node_paths=PackedStringArray("swirl_portal") instance=ExtResource("9_nkmq4")]
-swirl_portal = NodePath("../SwirlPortal")
+[node name="TwirlCanvas" parent="." unique_id=1695600432 node_paths=PackedStringArray("swirl_portals") instance=ExtResource("9_nkmq4")]
+swirl_portals = [NodePath("../SwirlPortal")]
 
 [node name="TouchCanvasLayer" parent="." unique_id=1219658556 instance=ExtResource("13_8q3du")]
 
