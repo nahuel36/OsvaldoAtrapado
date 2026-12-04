@@ -1,0 +1,198 @@
+[gd_scene format=4 uid="uid://bf7p7h25p4i3j"]
+
+[ext_resource type="Texture2D" uid="uid://ceydprhp6rnsy" path="res://assets/osvaldo/Backgrounds/background 3/orig.png" id="1_npwgn"]
+[ext_resource type="PackedScene" uid="uid://cf2j5wr0s1aja" path="res://scene/GameElements/osvaldo.tscn" id="2_r0ygt"]
+[ext_resource type="Script" uid="uid://bvv4mo64k0my8" path="res://scripts/path_follow_2d.gd" id="3_npwgn"]
+[ext_resource type="Texture2D" uid="uid://bsq3hecmut107" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk1.png" id="3_ougw3"]
+[ext_resource type="Texture2D" uid="uid://dw52qtrbsg8ly" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk2.png" id="4_2t8c7"]
+[ext_resource type="Texture2D" uid="uid://58efqsximuuw" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk8.png" id="5_av7b5"]
+[ext_resource type="Texture2D" uid="uid://deo0nlvjvrws4" path="res://assets/osvaldo/Items/Checkpoints/Start/Start (Idle).png" id="6_gst2o"]
+[ext_resource type="PackedScene" uid="uid://kewycb1vgokh" path="res://scene/GameElements/finish.tscn" id="7_gai18"]
+[ext_resource type="PackedScene" uid="uid://d0utleta4gedu" path="res://scene/Twirl/twirl_canvas_layer.tscn" id="8_paw4q"]
+[ext_resource type="PackedScene" uid="uid://cbax0ycjoxsxh" path="res://scene/Twirl/swirl_portal.tscn" id="10_tjj0t"]
+[ext_resource type="PackedScene" uid="uid://jtxt4pnsigiy" path="res://scene/TouchButtons.tscn" id="11_hu4u8"]
+[ext_resource type="PackedScene" uid="uid://eccp0pmj03ry" path="res://scene/GameElements/kill_zone.tscn" id="12_2w3g0"]
+[ext_resource type="Script" uid="uid://duj0falcbfd1q" path="res://scripts/game_manager.gd" id="13_6888j"]
+[ext_resource type="PackedScene" uid="uid://bgdeoydp3u6xp" path="res://scene/game_menu.tscn" id="14_s3cs8"]
+
+[sub_resource type="Curve2D" id="Curve2D_npwgn"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 129, 19, 0, 0, 0, 0, 87, 58, 0, 0, 0, 0, 31, 73, 0, 0, 0, 0, -11, 55, 0, 0, 0, 0, -25, 33)
+}
+point_count = 5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7j5g0"]
+size = Vector2(16.123499, 17)
+
+[sub_resource type="Curve2D" id="Curve2D_r0ygt"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -96, 17, 0, 0, 0, 0, -76, -13, 0, 0, 0, 0, -44, -33, 0, 0, 0, 0, -17, -40, 0, 0, 0, 0, 6, -35, 0, 0, 0, 0, 37, -20)
+}
+point_count = 6
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t7r1y"]
+texture = ExtResource("3_ougw3")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_74rvd"]
+texture = ExtResource("4_2t8c7")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ii5f3"]
+texture = ExtResource("5_av7b5")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, -8, -8, 8, -8, 8, 8)
+
+[sub_resource type="TileSet" id="TileSet_wq61u"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_t7r1y")
+sources/1 = SubResource("TileSetAtlasSource_74rvd")
+sources/2 = SubResource("TileSetAtlasSource_ii5f3")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ouhup"]
+font_size = 64
+outline_size = 18
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 27
+shadow_color = Color(0, 0, 0, 0.45882353)
+shadow_offset = Vector2(7, 7)
+
+[sub_resource type="Curve2D" id="Curve2D_pr0qj"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1.8899994, 22, 0, 0, 0, 0, 31.11, 36, 0, 0, 0, 0, 67.11, 28, 0, 0, 0, 0, 85.11, 2, 0, 0, 0, 0, 79.11, -37, 0, 0, 0, 0, 63.11, -62, 0, 0, 0, 0, 63.11, -62, 0, 0, 0, 0, 27.11, -69, 0, 0, 0, 0, -5.8899994, -52, 0, 0, 0, 0, -21.89, -11, 0, 0, 0, 0, -2.8899994, 22)
+}
+point_count = 11
+
+[node name="Lv8" type="Node2D" unique_id=916896402]
+
+[node name="Orig" type="Sprite2D" parent="." unique_id=972028210]
+position = Vector2(-2, -5)
+texture = ExtResource("1_npwgn")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1452878701]
+zoom = Vector2(2, 2)
+
+[node name="Osvaldo" parent="." unique_id=686732262 instance=ExtResource("2_r0ygt")]
+position = Vector2(-140, 1)
+
+[node name="PlatformLPath2D2" type="Path2D" parent="." unique_id=993117236 node_paths=PackedStringArray("objectToMove")]
+curve = SubResource("Curve2D_npwgn")
+script = ExtResource("3_npwgn")
+pingpong = true
+objectToMove = NodePath("../PlatformAnimatable")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="PlatformLPath2D2" unique_id=870013347]
+position = Vector2(129, 19)
+rotation = 2.3932147
+
+[node name="PlatformAnimatable" type="AnimatableBody2D" parent="." unique_id=1061013519]
+position = Vector2(-61, -40)
+scale = Vector2(2.915, 1)
+
+[node name="Sprite" type="Sprite2D" parent="PlatformAnimatable" unique_id=567775067]
+texture = ExtResource("3_ougw3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformAnimatable" unique_id=470388562]
+position = Vector2(-0.17152691, 0)
+shape = SubResource("RectangleShape2D_7j5g0")
+
+[node name="PlatformRPath2D3" type="Path2D" parent="." unique_id=73615586 node_paths=PackedStringArray("objectToMove")]
+visible = false
+curve = SubResource("Curve2D_r0ygt")
+script = ExtResource("3_npwgn")
+pingpong = true
+objectToMove = NodePath("../PlatformAnimatable2")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="PlatformRPath2D3" unique_id=69505616]
+position = Vector2(-96, 17)
+rotation = -0.98279375
+
+[node name="PlatformAnimatable2" type="AnimatableBody2D" parent="." unique_id=1140713353]
+position = Vector2(81, 58)
+scale = Vector2(2.915, 1)
+
+[node name="Sprite" type="Sprite2D" parent="PlatformAnimatable2" unique_id=792225582]
+texture = ExtResource("3_ougw3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformAnimatable2" unique_id=749396349]
+position = Vector2(-0.17152691, -0.5)
+shape = SubResource("RectangleShape2D_7j5g0")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1394119946]
+tile_map_data = PackedByteArray("AAD3/wEAAgAAAAAAAAD2/wEAAgAAAAAAAAD1/wEAAgAAAAAAAAD0/wEAAgAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAgAAAAAAAAALAAEAAgAAAAAAAAD4/wEAAAAAAAAAAAD5/wEAAAAAAAAAAAD5/wIAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_wq61u")
+
+[node name="Start" type="Sprite2D" parent="." unique_id=1941458266]
+position = Vector2(-152, -11)
+texture = ExtResource("6_gst2o")
+
+[node name="Finish" parent="." unique_id=739381824 instance=ExtResource("7_gai18")]
+position = Vector2(194, -14)
+
+[node name="Label1" type="Label" parent="." unique_id=1160596593]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -402.0
+offset_top = 40.0
+offset_right = 1055.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+size_flags_horizontal = 4
+text = "Ten cuidado"
+label_settings = SubResource("LabelSettings_ouhup")
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="." unique_id=1080207744]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = 66.0
+offset_right = 1057.0
+offset_bottom = 336.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+size_flags_horizontal = 4
+text = "No te marees"
+label_settings = SubResource("LabelSettings_ouhup")
+horizontal_alignment = 1
+
+[node name="TwirlCanvas" parent="." unique_id=1695600432 node_paths=PackedStringArray("swirl_portals") instance=ExtResource("8_paw4q")]
+swirl_portals = [NodePath("../SwirlPortal")]
+
+[node name="SwirlPath2D" type="Path2D" parent="." unique_id=1691134634 node_paths=PackedStringArray("objectToMove")]
+curve = SubResource("Curve2D_pr0qj")
+script = ExtResource("3_npwgn")
+objectToMove = NodePath("../SwirlPortal")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="SwirlPath2D" unique_id=1177873298]
+position = Vector2(-1.8899994, 22)
+rotation = 0.40122882
+
+[node name="SwirlPortal" parent="." unique_id=372844943 instance=ExtResource("10_tjj0t")]
+position = Vector2(-20, -10)
+
+[node name="TouchCanvasLayer" parent="." unique_id=1219658556 instance=ExtResource("11_hu4u8")]
+
+[node name="KillZoneBottom" parent="." unique_id=1319863359 instance=ExtResource("12_2w3g0")]
+position = Vector2(94, 130)
+
+[node name="GameManager" type="Node" parent="." unique_id=578313286]
+unique_name_in_owner = true
+script = ExtResource("13_6888j")
+
+[node name="GameMenu" parent="." unique_id=144385093 instance=ExtResource("14_s3cs8")]
+
+[connection signal="body_entered" from="Finish/Area2D" to="GameManager" method="_on_area_2d_body_entered"]
+
+[editable path="Finish"]
