@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://6fio7e8k16a8"]
+
+[ext_resource type="Script" uid="uid://bvv4mo64k0my8" path="res://scripts/path_follow_2d.gd" id="1_x0ulw"]
+
+[sub_resource type="Curve2D" id="Curve2D_pr0qj"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1.8899994, 22, 0, 0, 0, 0, 31.11, 36, 0, 0, 0, 0, 67.11, 28, 0, 0, 0, 0, 85.11, 2, 0, 0, 0, 0, 79.11, -37, 0, 0, 0, 0, 63.11, -62, 0, 0, 0, 0, 63.11, -62, 0, 0, 0, 0, 27.11, -69, 0, 0, 0, 0, -5.8899994, -52, 0, 0, 0, 0, -21.89, -11, 0, 0, 0, 0, -2.8899994, 22)
+}
+point_count = 11
+
+[node name="Path2D" type="Path2D" unique_id=993117236]
+curve = SubResource("Curve2D_pr0qj")
+script = ExtResource("1_x0ulw")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=870013347]
+position = Vector2(-1.8899994, 22)
+rotation = 0.40122882
