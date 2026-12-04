@@ -61,7 +61,6 @@ text = "Osvaldo atrapado"
 label_settings = SubResource("LabelSettings_lnxie")
 
 [node name="Panel" type="Panel" parent="." unique_id=1519694241]
-visible = false
 offset_left = 121.0
 offset_top = 94.0
 offset_right = 1111.0
@@ -83,7 +82,6 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="MenuButton" type="MenuButton" parent="Panel/LevelsButtons" unique_id=493664954]
-visible = false
 layout_mode = 0
 offset_left = 168.0
 offset_top = 160.0
@@ -93,7 +91,6 @@ text = "1"
 flat = false
 
 [node name="MenuButton2" type="MenuButton" parent="Panel/LevelsButtons" unique_id=1219565717]
-visible = false
 layout_mode = 0
 offset_left = 242.0
 offset_top = 158.0
@@ -103,7 +100,6 @@ text = "2"
 flat = false
 
 [node name="MenuButton3" type="MenuButton" parent="Panel/LevelsButtons" unique_id=783619513]
-visible = false
 layout_mode = 0
 offset_left = 317.0
 offset_top = 160.0
@@ -113,7 +109,6 @@ text = "3"
 flat = false
 
 [node name="MenuButton4" type="MenuButton" parent="Panel/LevelsButtons" unique_id=1760859390]
-visible = false
 layout_mode = 0
 offset_left = 401.0
 offset_top = 162.0
@@ -123,7 +118,6 @@ text = "4"
 flat = false
 
 [node name="MenuButton5" type="MenuButton" parent="Panel/LevelsButtons" unique_id=875862813]
-visible = false
 layout_mode = 0
 offset_left = 482.0
 offset_top = 162.0
@@ -133,13 +127,30 @@ text = "5"
 flat = false
 
 [node name="MenuButton6" type="MenuButton" parent="Panel/LevelsButtons" unique_id=1605106827]
-visible = false
 layout_mode = 0
 offset_left = 561.0
 offset_top = 159.0
 offset_right = 616.0
 offset_bottom = 219.0
 text = "6"
+flat = false
+
+[node name="MenuButton7" type="MenuButton" parent="Panel/LevelsButtons" unique_id=402286340]
+layout_mode = 0
+offset_left = 642.0
+offset_top = 161.0
+offset_right = 697.0
+offset_bottom = 221.0
+text = "7"
+flat = false
+
+[node name="MenuButton8" type="MenuButton" parent="Panel/LevelsButtons" unique_id=2001972774]
+layout_mode = 0
+offset_left = 725.0
+offset_top = 158.0
+offset_right = 780.0
+offset_bottom = 218.0
+text = "8"
 flat = false
 
 [node name="Exit" type="MenuButton" parent="Panel" unique_id=648013183]
