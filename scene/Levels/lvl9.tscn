@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://1moghnc6guyw"]
 
-[ext_resource type="Texture2D" uid="uid://djijaj6vq7wnd" path="res://assets/osvaldo/Backgrounds/background 2/orig.png" id="1_u6k0s"]
+[ext_resource type="Texture2D" uid="uid://ceydprhp6rnsy" path="res://assets/osvaldo/Backgrounds/background 3/orig.png" id="1_u6k0s"]
 [ext_resource type="PackedScene" uid="uid://cf2j5wr0s1aja" path="res://scene/GameElements/osvaldo.tscn" id="2_xktb5"]
 [ext_resource type="Texture2D" uid="uid://bsq3hecmut107" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk1.png" id="3_gaqvi"]
 [ext_resource type="Texture2D" uid="uid://dw52qtrbsg8ly" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk2.png" id="4_bq2qv"]
@@ -178,7 +178,7 @@ _data = {
 &"swirl_right": SubResource("Animation_6gddl")
 }
 
-[node name="Lv3" type="Node2D" unique_id=916896402]
+[node name="Lv9" type="Node2D" unique_id=916896402]
 
 [node name="Orig" type="Sprite2D" parent="." unique_id=972028210]
 position = Vector2(-2, -5)
