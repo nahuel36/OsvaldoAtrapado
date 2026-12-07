@@ -1,0 +1,284 @@
+[gd_scene format=4 uid="uid://1moghnc6guyw"]
+
+[ext_resource type="Texture2D" uid="uid://djijaj6vq7wnd" path="res://assets/osvaldo/Backgrounds/background 2/orig.png" id="1_u6k0s"]
+[ext_resource type="PackedScene" uid="uid://cf2j5wr0s1aja" path="res://scene/GameElements/osvaldo.tscn" id="2_xktb5"]
+[ext_resource type="Texture2D" uid="uid://bsq3hecmut107" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk1.png" id="3_gaqvi"]
+[ext_resource type="Texture2D" uid="uid://dw52qtrbsg8ly" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk2.png" id="4_bq2qv"]
+[ext_resource type="Texture2D" uid="uid://58efqsximuuw" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk8.png" id="5_6gddl"]
+[ext_resource type="Texture2D" uid="uid://deo0nlvjvrws4" path="res://assets/osvaldo/Items/Checkpoints/Start/Start (Idle).png" id="6_ofpwb"]
+[ext_resource type="PackedScene" uid="uid://kewycb1vgokh" path="res://scene/GameElements/finish.tscn" id="7_o4rr5"]
+[ext_resource type="PackedScene" uid="uid://cbax0ycjoxsxh" path="res://scene/Twirl/swirl_portal.tscn" id="8_a510c"]
+[ext_resource type="PackedScene" uid="uid://d0utleta4gedu" path="res://scene/Twirl/twirl_canvas_layer.tscn" id="9_3183a"]
+[ext_resource type="PackedScene" uid="uid://jtxt4pnsigiy" path="res://scene/TouchButtons.tscn" id="10_obyg1"]
+[ext_resource type="PackedScene" uid="uid://eccp0pmj03ry" path="res://scene/GameElements/kill_zone.tscn" id="11_ql4lc"]
+[ext_resource type="Script" uid="uid://duj0falcbfd1q" path="res://scripts/game_manager.gd" id="12_tmatx"]
+[ext_resource type="PackedScene" uid="uid://bgdeoydp3u6xp" path="res://scene/game_menu.tscn" id="13_87gj8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7j5g0"]
+size = Vector2(16.123499, 17)
+
+[sub_resource type="Animation" id="Animation_8q3du"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-24, 25)]
+}
+
+[sub_resource type="Animation" id="Animation_nkmq4"]
+resource_name = "move"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-72.73, 25), Vector2(-31.5, 25), Vector2(-72.73, 25)]
+}
+
+[sub_resource type="Animation" id="Animation_0e7dk"]
+resource_name = "move2"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(63.68, 25), Vector2(9.645, 25), Vector2(63.68, 25)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3fifi"]
+_data = {
+&"RESET": SubResource("Animation_8q3du"),
+&"move": SubResource("Animation_nkmq4"),
+&"move2": SubResource("Animation_0e7dk")
+}
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t7r1y"]
+texture = ExtResource("3_gaqvi")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_74rvd"]
+texture = ExtResource("4_bq2qv")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ii5f3"]
+texture = ExtResource("5_6gddl")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, -8, -8, 8, -8, 8, 8)
+
+[sub_resource type="TileSet" id="TileSet_wq61u"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_t7r1y")
+sources/1 = SubResource("TileSetAtlasSource_74rvd")
+sources/2 = SubResource("TileSetAtlasSource_ii5f3")
+
+[sub_resource type="LabelSettings" id="LabelSettings_6nmw5"]
+font_size = 64
+outline_size = 18
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 27
+shadow_color = Color(0, 0, 0, 0.45882353)
+shadow_offset = Vector2(7, 7)
+
+[sub_resource type="Animation" id="Animation_u6k0s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-9.96, 10)]
+}
+
+[sub_resource type="Animation" id="Animation_xktb5"]
+resource_name = "swirl_left"
+length = 2.0666666
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2.0333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-89.015, 10), Vector2(4.985, 10), Vector2(-89.015, 10)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gaqvi"]
+_data = {
+&"RESET": SubResource("Animation_u6k0s"),
+&"swirl_left": SubResource("Animation_xktb5")
+}
+
+[sub_resource type="Animation" id="Animation_bq2qv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-9.96, 10)]
+}
+
+[sub_resource type="Animation" id="Animation_6gddl"]
+resource_name = "swirl_right"
+length = 2.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2.0333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(109.865, 10), Vector2(-54.94, 10), Vector2(109.865, 10)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ofpwb"]
+_data = {
+&"RESET": SubResource("Animation_bq2qv"),
+&"swirl_right": SubResource("Animation_6gddl")
+}
+
+[node name="Lv3" type="Node2D" unique_id=916896402]
+
+[node name="Orig" type="Sprite2D" parent="." unique_id=972028210]
+position = Vector2(-2, -5)
+texture = ExtResource("1_u6k0s")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1452878701]
+zoom = Vector2(2, 2)
+
+[node name="Osvaldo" parent="." unique_id=686732262 instance=ExtResource("2_xktb5")]
+position = Vector2(-140, 1)
+
+[node name="PlatformAnimatable" type="AnimatableBody2D" parent="." unique_id=1061013519]
+position = Vector2(-24, 25)
+scale = Vector2(2.915, 1)
+
+[node name="Sprite" type="Sprite2D" parent="PlatformAnimatable" unique_id=567775067]
+texture = ExtResource("3_gaqvi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformAnimatable" unique_id=470388562]
+position = Vector2(-0.17152691, 0)
+shape = SubResource("RectangleShape2D_7j5g0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PlatformAnimatable" unique_id=1804191398]
+libraries/ = SubResource("AnimationLibrary_3fifi")
+autoplay = &"move"
+playback_auto_capture = false
+
+[node name="PlatformAnimatable2" type="AnimatableBody2D" parent="." unique_id=1140713353]
+position = Vector2(-24, 25)
+scale = Vector2(2.915, 1)
+
+[node name="Sprite" type="Sprite2D" parent="PlatformAnimatable2" unique_id=792225582]
+texture = ExtResource("3_gaqvi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformAnimatable2" unique_id=749396349]
+position = Vector2(-0.17152691, -0.5)
+shape = SubResource("RectangleShape2D_7j5g0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PlatformAnimatable2" unique_id=1687245694]
+libraries/ = SubResource("AnimationLibrary_3fifi")
+autoplay = &"move2"
+playback_auto_capture = false
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1394119946]
+tile_map_data = PackedByteArray("AAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAD3/wEAAgAAAAAAAAD2/wEAAgAAAAAAAAD1/wEAAgAAAAAAAAD0/wEAAgAAAAAAAAAHAAEAAgAAAAAAAAAIAAEAAgAAAAAAAAAJAAEAAgAAAAAAAAAKAAEAAgAAAAAAAAALAAEAAgAAAAAAAAD4/wEAAAAAAAAAAAD5/wEAAAAAAAAAAAD5/wIAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_wq61u")
+
+[node name="Start" type="Sprite2D" parent="." unique_id=1941458266]
+position = Vector2(-152, -11)
+texture = ExtResource("6_ofpwb")
+
+[node name="Finish" parent="." unique_id=739381824 instance=ExtResource("7_o4rr5")]
+position = Vector2(194, -14)
+
+[node name="Label1" type="Label" parent="." unique_id=1284968356]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -375.0
+offset_top = 41.0
+offset_right = 1082.0
+offset_bottom = 311.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+size_flags_horizontal = 4
+text = "Un poco mas difí­cil"
+label_settings = SubResource("LabelSettings_6nmw5")
+horizontal_alignment = 1
+
+[node name="SwirlPortal" parent="." unique_id=372844943 instance=ExtResource("8_a510c")]
+position = Vector2(-9.96, 10)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SwirlPortal" unique_id=361079152]
+libraries/ = SubResource("AnimationLibrary_gaqvi")
+autoplay = &"swirl_left"
+
+[node name="SwirlPortal2" parent="." unique_id=533966305 instance=ExtResource("8_a510c")]
+position = Vector2(-9.96, 10)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SwirlPortal2" unique_id=1260310453]
+libraries/ = SubResource("AnimationLibrary_ofpwb")
+autoplay = &"swirl_right"
+
+[node name="TwirlCanvas" parent="." unique_id=1695600432 node_paths=PackedStringArray("swirl_portals") instance=ExtResource("9_3183a")]
+swirl_portals = [NodePath("../SwirlPortal"), NodePath("../SwirlPortal2")]
+
+[node name="TouchCanvasLayer" parent="." unique_id=1219658556 instance=ExtResource("10_obyg1")]
+
+[node name="KillZoneBottom" parent="." unique_id=1319863359 instance=ExtResource("11_ql4lc")]
+position = Vector2(94, 130)
+
+[node name="GameManager" type="Node" parent="." unique_id=578313286]
+unique_name_in_owner = true
+script = ExtResource("12_tmatx")
+
+[node name="GameMenu" parent="." unique_id=144385093 instance=ExtResource("13_87gj8")]
+
+[connection signal="body_entered" from="Finish/Area2D" to="GameManager" method="_on_area_2d_body_entered"]
+
+[editable path="Finish"]
