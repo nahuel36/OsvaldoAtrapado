@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cv7q7kt655idq" path="res://assets/osvaldo/Osvaldo/Character Assets/saltar-Sheet.png" id="4_rxyob"]
 [ext_resource type="PackedScene" uid="uid://d0utleta4gedu" path="res://scene/Twirl/twirl_canvas_layer.tscn" id="6_xf7ns"]
 [ext_resource type="PackedScene" uid="uid://cbax0ycjoxsxh" path="res://scene/Twirl/swirl_portal.tscn" id="7_jkx8x"]
+[ext_resource type="Texture2D" uid="uid://c0p11ps7f4r20" path="res://assets/osvaldo/Osvaldo/Emotes/Llorando.png" id="8_jkx8x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wq61u"]
 size = Vector2(16, 30)
@@ -305,6 +306,18 @@ tracks/6/keys = {
 "update": 1,
 "values": ["CONTINUARA..."]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ColorRect/TextureRect:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_yeel7"]
 resource_name = "end_cutscene"
@@ -429,6 +442,18 @@ tracks/7/keys = {
 "update": 1,
 "values": ["", "CONTINUARÁ..."]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("ColorRect/TextureRect:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.06666666, 30.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rxyob"]
 _data = {
@@ -447,6 +472,10 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -41.0
+offset_right = -57.0
+offset_bottom = -41.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -527,6 +556,16 @@ offset_right = -399.00006
 offset_bottom = -317.00006
 scale = Vector2(20, 20)
 color = Color(0, 0, 0, 0)
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=1983238063]
+visible = false
+layout_mode = 0
+offset_left = 17.850004
+offset_top = 19.900002
+offset_right = 25.000004
+offset_bottom = 26.500002
+texture = ExtResource("8_jkx8x")
+expand_mode = 1
 
 [node name="PanelText" type="Label" parent="." unique_id=4334635]
 layout_mode = 0
