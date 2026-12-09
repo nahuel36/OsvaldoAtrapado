@@ -478,6 +478,7 @@ offset_right = -57.0
 offset_bottom = -41.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_vertical_guides_ = [-536.0]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=454080564]
 scale = Vector2(0.6097152, 0.612337)
