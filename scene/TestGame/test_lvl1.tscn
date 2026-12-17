@@ -477,7 +477,7 @@ tile_set = SubResource("TileSet_wq61u")
 [node name="KillZoneBottom" parent="." unique_id=1319863359 instance=ExtResource("4_p1ry8")]
 position = Vector2(94, 77)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZoneBottom" unique_id=187668191]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="KillZoneBottom" unique_id=187668191]
 shape = SubResource("WorldBoundaryShape2D_7j5g0")
 
 [node name="Plafform" type="Node2D" parent="." unique_id=1821156558]

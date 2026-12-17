@@ -65,7 +65,7 @@ shape = SubResource("CircleShape2D_hjaqi")
 
 [node name="KillZone" parent="." unique_id=1319863359 instance=ExtResource("2_4l1t8")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=227977538]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="KillZone" unique_id=227977538]
 position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_wq61u")
 

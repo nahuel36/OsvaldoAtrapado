@@ -396,7 +396,6 @@ _data = {
 [node name="GameManager" type="Node" parent="." unique_id=1040694548]
 unique_name_in_owner = true
 script = ExtResource("1_5swox")
-level_score = 9
 
 [node name="Player" parent="." unique_id=48285453 instance=ExtResource("2_ec1m7")]
 position = Vector2(40, 1)
@@ -426,7 +425,7 @@ tile_set = SubResource("TileSet_wq61u")
 [node name="KillZoneBottom" parent="." unique_id=1319863359 instance=ExtResource("4_y42ff")]
 position = Vector2(94, 77)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZoneBottom" unique_id=187668191]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="KillZoneBottom" unique_id=187668191]
 shape = SubResource("WorldBoundaryShape2D_7j5g0")
 
 [node name="Plafform" type="Node2D" parent="." unique_id=1821156558]
