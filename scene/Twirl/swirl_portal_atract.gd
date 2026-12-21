@@ -20,11 +20,13 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	timer += delta
 	if(stop_pressed):
+		player.scale.x = lerpf(player.scale.x,1,delta)			
+		player.scale.y = lerpf(player.scale.y,1,delta)
 		player.ignore_move = true
 		#player.velocity.y = 0
 		if(timer < 1):
 			var progress = clampf(timer / 1,0,1)
-			player.velocity = ease(progress,-5) * 200 * movingVector			
+			player.velocity = ease(progress,0.2) * 200 * movingVector			
 		if(timer > 1):
 			player.velocity.x = lerpf(player.velocity.x,0,delta*2)
 			player.velocity.y = lerpf(player.velocity.y,0,delta*2)			
@@ -38,13 +40,18 @@ func _physics_process(delta: float) -> void:
 		var verticalDir = Input.get_axis("move_down","jump")
 		var horizontalDir := Input.get_axis("move_left", "move_right")
 		if(start_pressed):
-			if(horizontalDir == 0 && verticalDir == 0):		
+			if(timer > 1):
 				stop_pressed = true
 				timer = 0
-		if(horizontalDir != 0 || verticalDir != 0):
-			start_pressed = true
-			movingVector = Vector2(horizontalDir, -verticalDir)
-			player.do_ignore_gravity()
+				movingVector = Vector2(horizontalDir, -verticalDir)
+				player.do_ignore_gravity()	
+			else:
+				player.scale.x = lerpf(player.scale.x, 0.25,delta)			
+				player.scale.y = lerpf(player.scale.y, 0.25,delta)
+		else: 
+				if(horizontalDir != 0 || verticalDir != 0):
+					start_pressed = true
+					timer = 0
 		return
 	if(timer < 0.5): return
 	tick += delta
