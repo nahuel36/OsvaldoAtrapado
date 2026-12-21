@@ -8,15 +8,18 @@ extends SwirlPortal
 
 var timer:float
 var tick:float
-var is_inside: bool
+var is_in_center: bool
 var movingVector: Vector2
 var start_pressed: bool
 var stop_pressed: bool
+var is_inside:bool
 
 func _ready() -> void:
 	timer = 0
 	tick = 0
-	is_inside = false		
+	is_in_center = false	
+	is_inside = false	
+	stop_pressed = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	timer += delta
@@ -36,14 +39,14 @@ func _physics_process(delta: float) -> void:
 			player.ignore_move = false
 			player.ignore_gravity = false
 			stop_pressed = false
-			is_inside = false
+			is_in_center = false
 			start_pressed = false
 		#print("Timer: ", timer, " | Progress: ", progress, " | Velocity: ", player.velocity.x)
 		player.rotation_degrees = 0
 		player.move_and_slide()
 		return
 	
-	if(is_inside):
+	if(is_in_center):
 		player.rotate(delta*4) 
 		var verticalDir = Input.get_axis("move_down","jump")
 		var horizontalDir := Input.get_axis("move_left", "move_right")
@@ -69,16 +72,25 @@ func _physics_process(delta: float) -> void:
 	tick += delta
 	if(tick < 0.04): return
 
-	if(position.distance_squared_to(player.position)>400):
+	if(is_inside && position.distance_squared_to(player.position)>400):
 		var distance = position.distance_to(player.position)
 		player.velocity += pow(distance,power_exp)* (position-player.position).normalized() *adjustx*(force)*(tick)*(force2)
 		#player.scale = Vector2(1,1) * pow(distance,1)/(adjustx)
 		player.rotation_degrees = 0
-		is_inside = false
+		is_in_center = false
 	else:
-		player.velocity = Vector2(0,0)
+		if(is_inside):
+			player.velocity = Vector2(0,0)
 	if(position.distance_squared_to(player.position)<400):
 		player.do_ignore_move()
-		is_inside = true
+		is_in_center = true
 		start_pressed = false	
 	tick -= 0.04
+
+
+func _on_area_2d_area_entered(body: Node2D) -> void:
+	is_inside = true # Replace with function body.
+
+
+func _on_area_2d_area_exited(body: Node2D) -> void:
+	is_inside = false # Replace with function body.

@@ -21,6 +21,9 @@ shader_parameter/rim_color_stregth = 2.0
 shader_parameter/rim_color_source = Color(0.4066899, 0, 0.07062978, 1)
 shader_parameter/effect_amount = 0.90000004275
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_7bybj"]
+radius = 118.114235
+
 [node name="SwirlPortalAtract" type="Marker2D" unique_id=372844943]
 position = Vector2(-65.11, 10)
 script = ExtResource("1_6rbr1")
@@ -30,3 +33,12 @@ effect_amount = 0.67
 material = SubResource("ShaderMaterial_8xyew")
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("2_6rbr1")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=249029713]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2081627150]
+shape = SubResource("CircleShape2D_7bybj")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
