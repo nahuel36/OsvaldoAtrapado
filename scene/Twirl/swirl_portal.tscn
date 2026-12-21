@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cbax0ycjoxsxh"]
 
+[ext_resource type="Script" uid="uid://v6k0kl640isr" path="res://scene/Twirl/swirl_portal.gd" id="1_v2poj"]
 [ext_resource type="Shader" uid="uid://dpoww72we16j7" path="res://shaders/twirl_only_rim.gdshader" id="1_wx8ja"]
 [ext_resource type="Texture2D" uid="uid://bfnpibxjb3xkr" path="res://assets/white.png" id="2_v2poj"]
 
@@ -22,6 +23,8 @@ shader_parameter/effect_amount = 0.90000004275
 
 [node name="SwirlPortal" type="Marker2D" unique_id=372844943]
 position = Vector2(-65.11, 10)
+script = ExtResource("1_v2poj")
+effect_amount = 0.67
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1583525254]
 material = SubResource("ShaderMaterial_8xyew")

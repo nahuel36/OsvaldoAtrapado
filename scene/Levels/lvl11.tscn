@@ -119,6 +119,7 @@ force = 143.0
 adjustx = 160.0
 force2 = 1.2
 power_exp = -0.25
+effect_amount = 1.0
 
 [node name="TouchCanvasLayer" parent="." unique_id=1219658556 instance=ExtResource("12_eo0l0")]
 

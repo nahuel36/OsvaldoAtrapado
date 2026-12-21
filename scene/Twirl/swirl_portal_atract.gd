@@ -1,4 +1,4 @@
-extends Marker2D
+extends SwirlPortal
 
 @export var player:Osvaldo
 @export var force:float
@@ -12,6 +12,7 @@ var is_inside: bool
 var movingVector: Vector2
 var start_pressed: bool
 var stop_pressed: bool
+
 func _ready() -> void:
 	timer = 0
 	tick = 0
@@ -20,16 +21,23 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	timer += delta
 	if(stop_pressed):
-		player.scale.x = lerpf(player.scale.x,1,delta)			
-		player.scale.y = lerpf(player.scale.y,1,delta)
+		player.scale.x = lerpf(player.scale.x,1,delta*4)			
+		player.scale.y = lerpf(player.scale.y,1,delta*4)
 		player.ignore_move = true
 		#player.velocity.y = 0
-		if(timer < 1):
-			var progress = clampf(timer / 1,0,1)
-			player.velocity = ease(progress,0.2) * 200 * movingVector			
-		if(timer > 1):
-			player.velocity.x = lerpf(player.velocity.x,0,delta*2)
-			player.velocity.y = lerpf(player.velocity.y,0,delta*2)			
+		if(timer < 0.4):
+			player.velocity = 500 * movingVector		
+		if(timer > 0.25):
+			effect_amount = lerpf(effect_amount,1,delta*4)
+		if(timer > 0.4):
+			player.velocity.x = lerpf(player.velocity.x,0,delta*20)
+			player.velocity.y = lerpf(player.velocity.y,0,delta*20)					
+		if(timer > 0.5):
+			player.ignore_move = false
+			player.ignore_gravity = false
+			stop_pressed = false
+			is_inside = false
+			start_pressed = false
 		#print("Timer: ", timer, " | Progress: ", progress, " | Velocity: ", player.velocity.x)
 		player.rotation_degrees = 0
 		player.move_and_slide()
@@ -46,10 +54,14 @@ func _physics_process(delta: float) -> void:
 				movingVector = Vector2(horizontalDir, -verticalDir)
 				player.do_ignore_gravity()	
 			else:
-				player.scale.x = lerpf(player.scale.x, 0.25,delta)			
-				player.scale.y = lerpf(player.scale.y, 0.25,delta)
+				player.scale.x = lerpf(player.scale.x, 0.15,delta)			
+				player.scale.y = lerpf(player.scale.y, 0.15,delta)
+				effect_amount = lerpf(effect_amount,0,delta*4)
 		else: 
 				if(horizontalDir != 0 || verticalDir != 0):
+					player.animated_sprite_2d.sprite_frames.set_animation_loop("jump",false)
+					player.animated_sprite_2d.sprite_frames.set_animation_speed("jump",3.8)
+					player.animated_sprite_2d.play("jump")
 					start_pressed = true
 					timer = 0
 		return
