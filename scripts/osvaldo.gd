@@ -5,6 +5,7 @@ class_name Osvaldo extends CharacterBody2D
 @export var FALL_VELOCITY_MULTIPLIER:float = 1
 
 var ignore_move:bool
+var ignore_gravity:bool
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -20,12 +21,14 @@ func do_ignore_move()->void:
 	ignore_move = true
 	animated_sprite_2d.play("idle")
 
+func do_ignore_gravity()->void:
+	ignore_gravity = true
 	
 func _physics_process(delta: float) -> void:
 	if(ignore_move):return
 	
 	# Add the gravity.
-	if not is_on_floor():
+	if not is_on_floor() && not ignore_gravity:
 		velocity += get_gravity() * delta * FALL_VELOCITY_MULTIPLIER
 
 	# Handle jump.

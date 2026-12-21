@@ -53,18 +53,18 @@ texture = ExtResource("1_037fa")
 zoom = Vector2(2, 2)
 
 [node name="Osvaldo" parent="." unique_id=686732262 instance=ExtResource("2_7bybj")]
-position = Vector2(-142, -1)
+position = Vector2(-221, -1)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1394119946]
-tile_map_data = PackedByteArray("AAD6/wEAAgAAAAAAAAD5/wEAAgAAAAAAAAD4/wEAAgAAAAAAAAD3/wEAAgAAAAAAAAD2/wEAAgAAAAAAAAD1/wEAAgAAAAAAAAD0/wEAAgAAAAAAAAAHAAEAAgAAAAAAAAAIAAEAAgAAAAAAAAAJAAEAAgAAAAAAAAAKAAEAAgAAAAAAAAALAAEAAgAAAAAAAAA=")
+tile_map_data = PackedByteArray("AADw/wEAAgAAAAAAAADx/wEAAgAAAAAAAADy/wEAAgAAAAAAAADz/wEAAgAAAAAAAAANAAEAAgAAAAAAAAAOAAEAAgAAAAAAAAAPAAEAAgAAAAAAAAAQAAEAAgAAAAAAAAA=")
 tile_set = SubResource("TileSet_wq61u")
 
 [node name="Start" type="Sprite2D" parent="." unique_id=1941458266]
-position = Vector2(-152, -11)
+position = Vector2(-236, -12)
 texture = ExtResource("6_rqs7d")
 
 [node name="Finish" parent="." unique_id=739381824 instance=ExtResource("7_q8i30")]
-position = Vector2(171, -13)
+position = Vector2(246, -16)
 
 [node name="Label1" type="Label" parent="." unique_id=744543905]
 anchors_preset = 8
@@ -113,7 +113,7 @@ position = Vector2(94, 77)
 swirl_portals = [NodePath("../SwirlPortalAtract")]
 
 [node name="SwirlPortalAtract" parent="." unique_id=372844943 node_paths=PackedStringArray("player") instance=ExtResource("11_037fa")]
-position = Vector2(17, 10)
+position = Vector2(-80, -11)
 player = NodePath("../Osvaldo")
 force = 143.0
 adjustx = 160.0
