@@ -1,8 +1,10 @@
-extends CharacterBody2D
+class_name Osvaldo extends CharacterBody2D
 
 @export var SPEED:float = 150.0
 @export var JUMP_VELOCITY:float = -400.0
 @export var FALL_VELOCITY_MULTIPLIER:float = 1
+
+var ignore_move:bool
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -12,8 +14,16 @@ var fallmultact;
 func _ready()-> void:
 	fallmultact = FALL_VELOCITY_MULTIPLIER
 	jumpvelact = JUMP_VELOCITY
+	ignore_move = false
 
+func do_ignore_move()->void:
+	ignore_move = true
+	animated_sprite_2d.play("idle")
+
+	
 func _physics_process(delta: float) -> void:
+	if(ignore_move):return
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta * FALL_VELOCITY_MULTIPLIER
