@@ -78,9 +78,10 @@ func _physics_process(delta: float) -> void:
 		#player.scale = Vector2(1,1) * pow(distance,1)/(adjustx)
 		player.rotation_degrees = 0
 		is_in_center = false
+		player.move_and_slide()
 	else:
 		if(is_inside):
-			player.velocity = Vector2(0,0)
+			player.velocity = Vector2.ZERO
 	if(position.distance_squared_to(player.position)<400):
 		player.do_ignore_move()
 		is_in_center = true
@@ -90,7 +91,9 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_2d_area_entered(body: Node2D) -> void:
 	is_inside = true # Replace with function body.
-
-
+	player.do_ignore_gravity()
+	player.do_ignore_move()
+	player.velocity = Vector2.ZERO
+	
 func _on_area_2d_area_exited(body: Node2D) -> void:
 	is_inside = false # Replace with function body.

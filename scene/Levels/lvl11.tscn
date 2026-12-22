@@ -117,7 +117,7 @@ position = Vector2(-80, -11)
 player = NodePath("../Osvaldo")
 force = 143.0
 adjustx = 160.0
-force2 = 1.2
+force2 = 0.075
 power_exp = -0.25
 effect_amount = 1.0
 
