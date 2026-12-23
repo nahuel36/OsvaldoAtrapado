@@ -41,6 +41,7 @@ func _physics_process(delta: float) -> void:
 			stop_pressed = false
 			is_in_center = false
 			start_pressed = false
+			get_node("Osvaldo").reparent(get_parent())
 		#print("Timer: ", timer, " | Progress: ", progress, " | Velocity: ", player.velocity.x)
 		player.rotation_degrees = 0
 		player.move_and_slide()
@@ -72,9 +73,9 @@ func _physics_process(delta: float) -> void:
 	tick += delta
 	if(tick < 0.04): return
 
-	if(is_inside && position.distance_squared_to(player.position)>400):
-		var distance = position.distance_to(player.position)
-		player.velocity += pow(distance,power_exp)* (position-player.position).normalized() *adjustx*(force)*(tick)*(force2)
+	if(is_inside && global_position.distance_squared_to(player.global_position)>400):
+		var distance = global_position.distance_to(player.global_position)
+		player.velocity += pow(distance,power_exp)* (global_position-player.global_position).normalized() *adjustx*(force)*(tick)*(force2)
 		#player.scale = Vector2(1,1) * pow(distance,1)/(adjustx)
 		player.rotation_degrees = 0
 		is_in_center = false
@@ -82,7 +83,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		if(is_inside):
 			player.velocity = Vector2.ZERO
-	if(position.distance_squared_to(player.position)<400):
+	if(global_position.distance_squared_to(player.global_position)<400):
 		player.do_ignore_move()
 		is_in_center = true
 		start_pressed = false	
@@ -94,6 +95,7 @@ func _on_area_2d_area_entered(body: Node2D) -> void:
 	player.do_ignore_gravity()
 	player.do_ignore_move()
 	player.velocity = Vector2.ZERO
-	
+	body.reparent(self)
+		
 func _on_area_2d_area_exited(body: Node2D) -> void:
 	is_inside = false # Replace with function body.

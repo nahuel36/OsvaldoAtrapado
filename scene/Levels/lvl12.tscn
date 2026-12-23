@@ -1,0 +1,156 @@
+[gd_scene format=4 uid="uid://uwuih0vdtf6x"]
+
+[ext_resource type="Texture2D" uid="uid://ceydprhp6rnsy" path="res://assets/osvaldo/Backgrounds/background 3/orig.png" id="1_cjjl7"]
+[ext_resource type="PackedScene" uid="uid://cf2j5wr0s1aja" path="res://scene/GameElements/osvaldo.tscn" id="2_t3iga"]
+[ext_resource type="Texture2D" uid="uid://bsq3hecmut107" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk1.png" id="3_yhgf3"]
+[ext_resource type="Texture2D" uid="uid://dw52qtrbsg8ly" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk2.png" id="4_txsl0"]
+[ext_resource type="Texture2D" uid="uid://58efqsximuuw" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk8.png" id="5_t50hg"]
+[ext_resource type="Texture2D" uid="uid://deo0nlvjvrws4" path="res://assets/osvaldo/Items/Checkpoints/Start/Start (Idle).png" id="6_xefyo"]
+[ext_resource type="PackedScene" uid="uid://kewycb1vgokh" path="res://scene/GameElements/finish.tscn" id="7_jhbso"]
+[ext_resource type="Script" uid="uid://duj0falcbfd1q" path="res://scripts/game_manager.gd" id="8_1sivp"]
+[ext_resource type="PackedScene" uid="uid://eccp0pmj03ry" path="res://scene/GameElements/kill_zone.tscn" id="9_6ly1d"]
+[ext_resource type="PackedScene" uid="uid://d0utleta4gedu" path="res://scene/Twirl/twirl_canvas_layer.tscn" id="10_ewv7t"]
+[ext_resource type="PackedScene" uid="uid://cxhm7ugaercft" path="res://scene/Twirl/swirl_portal_atract.tscn" id="11_a1xv5"]
+[ext_resource type="PackedScene" uid="uid://jtxt4pnsigiy" path="res://scene/TouchButtons.tscn" id="12_biwgi"]
+[ext_resource type="PackedScene" uid="uid://bgdeoydp3u6xp" path="res://scene/game_menu.tscn" id="13_hhqbx"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t7r1y"]
+texture = ExtResource("3_yhgf3")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_74rvd"]
+texture = ExtResource("4_txsl0")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ii5f3"]
+texture = ExtResource("5_t50hg")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, -8, -8, 8, -8, 8, 8)
+
+[sub_resource type="TileSet" id="TileSet_wq61u"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_t7r1y")
+sources/1 = SubResource("TileSetAtlasSource_74rvd")
+sources/2 = SubResource("TileSetAtlasSource_ii5f3")
+
+[sub_resource type="LabelSettings" id="LabelSettings_genyd"]
+font_size = 64
+outline_size = 18
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 27
+shadow_color = Color(0, 0, 0, 0.45882353)
+shadow_offset = Vector2(7, 7)
+
+[sub_resource type="Animation" id="Animation_cjjl7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-80, 172)]
+}
+
+[sub_resource type="Animation" id="Animation_t3iga"]
+resource_name = "move"
+length = 2.0666666
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.0333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-80, -100), Vector2(90, -100), Vector2(-80, -100)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yhgf3"]
+_data = {
+&"RESET": SubResource("Animation_cjjl7"),
+&"move": SubResource("Animation_t3iga")
+}
+
+[node name="Lvl11" type="Node2D" unique_id=916896402]
+
+[node name="Orig" type="Sprite2D" parent="." unique_id=972028210]
+position = Vector2(-2, -5)
+scale = Vector2(1.6800001, 1.72)
+texture = ExtResource("1_cjjl7")
+
+[node name="Osvaldo" parent="." unique_id=686732262 instance=ExtResource("2_t3iga")]
+position = Vector2(-221, -4)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1452878701]
+offset = Vector2(0, -80)
+zoom = Vector2(2, 2)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1394119946]
+tile_map_data = PackedByteArray("AADw/wEAAgAAAAAAAADx/wEAAgAAAAAAAADy/wEAAgAAAAAAAADz/wEAAgAAAAAAAAANAAEAAgAAAAAAAAAOAAEAAgAAAAAAAAAPAAEAAgAAAAAAAAAQAAEAAgAAAAAAAAA=")
+tile_set = SubResource("TileSet_wq61u")
+
+[node name="Start" type="Sprite2D" parent="." unique_id=1941458266]
+position = Vector2(-236, -12)
+texture = ExtResource("6_xefyo")
+
+[node name="Finish" parent="." unique_id=739381824 instance=ExtResource("7_jhbso")]
+position = Vector2(246, -16)
+
+[node name="Label1" type="Label" parent="." unique_id=744543905]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -398.0
+offset_top = 71.0
+offset_right = 1059.0
+offset_bottom = 341.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+size_flags_horizontal = 4
+text = "Trata de llegar"
+label_settings = SubResource("LabelSettings_genyd")
+horizontal_alignment = 1
+
+[node name="GameManager" type="Node" parent="." unique_id=915650460]
+unique_name_in_owner = true
+script = ExtResource("8_1sivp")
+
+[node name="KillZoneBottom" parent="." unique_id=1319863359 instance=ExtResource("9_6ly1d")]
+position = Vector2(94, 148)
+
+[node name="TwirlCanvas" parent="." unique_id=1695600432 node_paths=PackedStringArray("swirl_portals") instance=ExtResource("10_ewv7t")]
+swirl_portals = [NodePath("../SwirlPortalAtract")]
+
+[node name="SwirlPortalAtract" parent="." unique_id=372844943 node_paths=PackedStringArray("player") instance=ExtResource("11_a1xv5")]
+position = Vector2(-80, 172)
+player = NodePath("../Osvaldo")
+force = 143.0
+adjustx = 160.0
+force2 = 0.075
+power_exp = -0.25
+effect_amount = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SwirlPortalAtract" unique_id=437868131]
+libraries/ = SubResource("AnimationLibrary_yhgf3")
+autoplay = &"move"
+
+[node name="TouchCanvasLayer" parent="." unique_id=1219658556 instance=ExtResource("12_biwgi")]
+
+[node name="GameMenu" parent="." unique_id=144385093 instance=ExtResource("13_hhqbx")]
+
+[connection signal="body_entered" from="Finish/Area2D" to="GameManager" method="_on_area_2d_body_entered"]
+
+[editable path="Finish"]
