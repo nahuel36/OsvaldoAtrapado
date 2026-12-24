@@ -1,10 +1,11 @@
-extends SwirlPortal
+class_name SwirlPortalAtract extends SwirlPortal
 
 @export var player:Osvaldo
 @export var force:float
 @export var adjustx:float
 @export var force2:float
 @export var power_exp:float
+@export var other_swirl_portals: Array[SwirlPortalAtract]
 
 var timer:float
 var tick:float
@@ -41,14 +42,15 @@ func _physics_process(delta: float) -> void:
 			stop_pressed = false
 			is_in_center = false
 			start_pressed = false
-			get_node("Osvaldo").reparent(get_parent())
+			var node = get_node("Osvaldo")
+			if(node!=null):node.reparent(get_parent())
 		#print("Timer: ", timer, " | Progress: ", progress, " | Velocity: ", player.velocity.x)
 		player.rotation_degrees = 0
 		player.move_and_slide()
 		return
 	
 	if(is_in_center):
-		player.rotate(delta*4) 
+		player.rotate(delta*4)
 		var verticalDir = Input.get_axis("move_down","jump")
 		var horizontalDir := Input.get_axis("move_left", "move_right")
 		if(start_pressed):
@@ -91,11 +93,16 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_2d_area_entered(body: Node2D) -> void:
+	if(other_swirl_portals != null):
+		for portal in other_swirl_portals:
+			portal.stop_pressed = false
+			portal.is_in_center = false
+			portal.start_pressed = false		
 	is_inside = true # Replace with function body.
 	player.do_ignore_gravity()
 	player.do_ignore_move()
 	player.velocity = Vector2.ZERO
-	body.reparent(self)
+	body.call_deferred("reparent",self)
 		
 func _on_area_2d_area_exited(body: Node2D) -> void:
 	is_inside = false # Replace with function body.

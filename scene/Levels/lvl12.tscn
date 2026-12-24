@@ -1,7 +1,8 @@
 [gd_scene format=4 uid="uid://uwuih0vdtf6x"]
 
-[ext_resource type="Texture2D" uid="uid://ceydprhp6rnsy" path="res://assets/osvaldo/Backgrounds/background 3/orig.png" id="1_cjjl7"]
+[ext_resource type="Texture2D" uid="uid://bt314i6ifcjda" path="res://assets/osvaldo/Backgrounds/background 1/orig.png" id="1_t3iga"]
 [ext_resource type="PackedScene" uid="uid://cf2j5wr0s1aja" path="res://scene/GameElements/osvaldo.tscn" id="2_t3iga"]
+[ext_resource type="Script" uid="uid://btex57sp3vpkj" path="res://scripts/camera_follow.gd" id="2_yhgf3"]
 [ext_resource type="Texture2D" uid="uid://bsq3hecmut107" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk1.png" id="3_yhgf3"]
 [ext_resource type="Texture2D" uid="uid://dw52qtrbsg8ly" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk2.png" id="4_txsl0"]
 [ext_resource type="Texture2D" uid="uid://58efqsximuuw" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk8.png" id="5_t50hg"]
@@ -60,7 +61,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_t3iga"]
 resource_name = "move"
-length = 2.0666666
+length = 3.0333333
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -69,10 +70,10 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.0333333, 1.9666667),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(-80, -100), Vector2(90, -100), Vector2(-80, -100)]
+"values": [Vector2(-80, 180), Vector2(180, 180)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_yhgf3"]
@@ -81,22 +82,71 @@ _data = {
 &"move": SubResource("Animation_t3iga")
 }
 
-[node name="Lvl11" type="Node2D" unique_id=916896402]
+[sub_resource type="Animation" id="Animation_yhgf3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-80, -96)]
+}
+
+[sub_resource type="Animation" id="Animation_txsl0"]
+resource_name = "move2"
+length = 2.0333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(90, -96), Vector2(500, -96)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t50hg"]
+_data = {
+&"RESET": SubResource("Animation_yhgf3"),
+&"move2": SubResource("Animation_txsl0")
+}
+
+[node name="Lvl12" type="Node2D" unique_id=916896402]
 
 [node name="Orig" type="Sprite2D" parent="." unique_id=972028210]
-position = Vector2(-2, -5)
-scale = Vector2(1.6800001, 1.72)
-texture = ExtResource("1_cjjl7")
+position = Vector2(2, 41.000004)
+scale = Vector2(1.7028474, 1.8487659)
+texture = ExtResource("1_t3iga")
+
+[node name="Orig2" type="Sprite2D" parent="." unique_id=1926481456]
+position = Vector2(983, 38.000004)
+scale = Vector2(1.7028474, 1.8487659)
+texture = ExtResource("1_t3iga")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1452878701 node_paths=PackedStringArray("player")]
+position = Vector2(13, 140)
+scale = Vector2(0.115, 0.115)
+offset = Vector2(0, -80)
+zoom = Vector2(2, 2)
+limit_bottom = 250
+script = ExtResource("2_yhgf3")
+player = NodePath("../Osvaldo")
+pos_offset = Vector2(100, 50)
 
 [node name="Osvaldo" parent="." unique_id=686732262 instance=ExtResource("2_t3iga")]
 position = Vector2(-221, -4)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1452878701]
-offset = Vector2(0, -80)
-zoom = Vector2(2, 2)
-
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1394119946]
-tile_map_data = PackedByteArray("AADw/wEAAgAAAAAAAADx/wEAAgAAAAAAAADy/wEAAgAAAAAAAADz/wEAAgAAAAAAAAANAAEAAgAAAAAAAAAOAAEAAgAAAAAAAAAPAAEAAgAAAAAAAAAQAAEAAgAAAAAAAAA=")
+tile_map_data = PackedByteArray("AADw/wEAAgAAAAAAAADx/wEAAgAAAAAAAADy/wEAAgAAAAAAAADz/wEAAgAAAAAAAAApAAEAAgAAAAAAAAAqAAEAAgAAAAAAAAArAAEAAgAAAAAAAAAsAAEAAgAAAAAAAAAtAAEAAgAAAAAAAAAuAAEAAgAAAAAAAAAvAAEAAgAAAAAAAAAvAAIAAgAAAAAAAAAuAAIAAgAAAAAAAAAtAAIAAgAAAAAAAAAsAAIAAgAAAAAAAAArAAIAAgAAAAAAAAAsAAMAAgAAAAAAAAAtAAMAAgAAAAAAAAAuAAMAAgAAAAAAAAAvAAMAAgAAAAAAAAAvAAQAAgAAAAAAAAAuAAQAAgAAAAAAAAAtAAQAAgAAAAAAAAAuAAUAAgAAAAAAAAAvAAUAAgAAAAAAAAAvAAYAAgAAAAAAAAA=")
 tile_set = SubResource("TileSet_wq61u")
 
 [node name="Start" type="Sprite2D" parent="." unique_id=1941458266]
@@ -104,7 +154,7 @@ position = Vector2(-236, -12)
 texture = ExtResource("6_xefyo")
 
 [node name="Finish" parent="." unique_id=739381824 instance=ExtResource("7_jhbso")]
-position = Vector2(246, -16)
+position = Vector2(721, -15)
 
 [node name="Label1" type="Label" parent="." unique_id=744543905]
 anchors_preset = 8
@@ -132,20 +182,35 @@ script = ExtResource("8_1sivp")
 position = Vector2(94, 148)
 
 [node name="TwirlCanvas" parent="." unique_id=1695600432 node_paths=PackedStringArray("swirl_portals") instance=ExtResource("10_ewv7t")]
-swirl_portals = [NodePath("../SwirlPortalAtract")]
+swirl_portals = [NodePath("../SwirlPortalAtract"), NodePath("../SwirlPortalAtract2")]
 
-[node name="SwirlPortalAtract" parent="." unique_id=372844943 node_paths=PackedStringArray("player") instance=ExtResource("11_a1xv5")]
+[node name="SwirlPortalAtract" parent="." unique_id=372844943 node_paths=PackedStringArray("player", "other_swirl_portals") instance=ExtResource("11_a1xv5")]
 position = Vector2(-80, 172)
 player = NodePath("../Osvaldo")
 force = 143.0
 adjustx = 160.0
 force2 = 0.075
 power_exp = -0.25
+other_swirl_portals = [NodePath("../SwirlPortalAtract2")]
 effect_amount = 1.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="SwirlPortalAtract" unique_id=437868131]
 libraries/ = SubResource("AnimationLibrary_yhgf3")
 autoplay = &"move"
+
+[node name="SwirlPortalAtract2" parent="." unique_id=246033651 node_paths=PackedStringArray("player", "other_swirl_portals") instance=ExtResource("11_a1xv5")]
+position = Vector2(-80, -96)
+player = NodePath("../Osvaldo")
+force = 143.0
+adjustx = 160.0
+force2 = 0.075
+power_exp = -0.25
+other_swirl_portals = [NodePath("../SwirlPortalAtract")]
+effect_amount = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SwirlPortalAtract2" unique_id=1231235837]
+libraries/ = SubResource("AnimationLibrary_t50hg")
+autoplay = &"move2"
 
 [node name="TouchCanvasLayer" parent="." unique_id=1219658556 instance=ExtResource("12_biwgi")]
 
