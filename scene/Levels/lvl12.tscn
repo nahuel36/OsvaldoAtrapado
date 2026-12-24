@@ -137,7 +137,7 @@ position = Vector2(13, 140)
 scale = Vector2(0.115, 0.115)
 offset = Vector2(0, -80)
 zoom = Vector2(2, 2)
-limit_bottom = 250
+limit_bottom = 335
 script = ExtResource("2_yhgf3")
 player = NodePath("../Osvaldo")
 pos_offset = Vector2(100, 50)
@@ -170,7 +170,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.25, 0.25)
 size_flags_horizontal = 4
-text = "Trata de llegar"
+text = "Sincroniza"
 label_settings = SubResource("LabelSettings_genyd")
 horizontal_alignment = 1
 

@@ -1,6 +1,6 @@
 class_name Persist extends Node
 
-const MAX_LEVELS = 10
+const MAX_LEVELS = 13
 
 var progress:int=0
 	

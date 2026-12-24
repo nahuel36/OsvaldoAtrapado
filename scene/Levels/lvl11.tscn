@@ -1,31 +1,31 @@
-[gd_scene format=4 uid="uid://wle1fk2b16pe"]
+[gd_scene format=4 uid="uid://dkw4f3lprilwp"]
 
-[ext_resource type="Texture2D" uid="uid://ceydprhp6rnsy" path="res://assets/osvaldo/Backgrounds/background 3/orig.png" id="1_037fa"]
-[ext_resource type="PackedScene" uid="uid://cf2j5wr0s1aja" path="res://scene/GameElements/osvaldo.tscn" id="2_7bybj"]
-[ext_resource type="Texture2D" uid="uid://bsq3hecmut107" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk1.png" id="3_72slv"]
-[ext_resource type="Texture2D" uid="uid://dw52qtrbsg8ly" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk2.png" id="4_s7iu8"]
-[ext_resource type="Texture2D" uid="uid://58efqsximuuw" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk8.png" id="5_lnw73"]
-[ext_resource type="Texture2D" uid="uid://deo0nlvjvrws4" path="res://assets/osvaldo/Items/Checkpoints/Start/Start (Idle).png" id="6_rqs7d"]
-[ext_resource type="PackedScene" uid="uid://kewycb1vgokh" path="res://scene/GameElements/finish.tscn" id="7_q8i30"]
-[ext_resource type="Script" uid="uid://duj0falcbfd1q" path="res://scripts/game_manager.gd" id="8_scx1u"]
-[ext_resource type="PackedScene" uid="uid://eccp0pmj03ry" path="res://scene/GameElements/kill_zone.tscn" id="9_a6cho"]
-[ext_resource type="PackedScene" uid="uid://d0utleta4gedu" path="res://scene/Twirl/twirl_canvas_layer.tscn" id="10_3mkmh"]
-[ext_resource type="PackedScene" uid="uid://cxhm7ugaercft" path="res://scene/Twirl/swirl_portal_atract.tscn" id="11_037fa"]
-[ext_resource type="PackedScene" uid="uid://jtxt4pnsigiy" path="res://scene/TouchButtons.tscn" id="12_eo0l0"]
-[ext_resource type="PackedScene" uid="uid://bgdeoydp3u6xp" path="res://scene/game_menu.tscn" id="13_2fcw8"]
+[ext_resource type="Texture2D" uid="uid://ceydprhp6rnsy" path="res://assets/osvaldo/Backgrounds/background 3/orig.png" id="1_tyy6x"]
+[ext_resource type="PackedScene" uid="uid://cf2j5wr0s1aja" path="res://scene/GameElements/osvaldo.tscn" id="2_dr5ch"]
+[ext_resource type="Texture2D" uid="uid://bsq3hecmut107" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk1.png" id="3_6a4ne"]
+[ext_resource type="Texture2D" uid="uid://dw52qtrbsg8ly" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk2.png" id="4_k0ctb"]
+[ext_resource type="Texture2D" uid="uid://58efqsximuuw" path="res://assets/osvaldo/World Assets/Industrial/IndustrialPunk8.png" id="5_b0esh"]
+[ext_resource type="Texture2D" uid="uid://deo0nlvjvrws4" path="res://assets/osvaldo/Items/Checkpoints/Start/Start (Idle).png" id="6_p34c2"]
+[ext_resource type="PackedScene" uid="uid://kewycb1vgokh" path="res://scene/GameElements/finish.tscn" id="7_aaofm"]
+[ext_resource type="Script" uid="uid://duj0falcbfd1q" path="res://scripts/game_manager.gd" id="8_h7plf"]
+[ext_resource type="PackedScene" uid="uid://eccp0pmj03ry" path="res://scene/GameElements/kill_zone.tscn" id="9_da1dw"]
+[ext_resource type="PackedScene" uid="uid://d0utleta4gedu" path="res://scene/Twirl/twirl_canvas_layer.tscn" id="10_j20h7"]
+[ext_resource type="PackedScene" uid="uid://cxhm7ugaercft" path="res://scene/Twirl/swirl_portal_atract.tscn" id="11_rwsa3"]
+[ext_resource type="PackedScene" uid="uid://jtxt4pnsigiy" path="res://scene/TouchButtons.tscn" id="12_7w2b3"]
+[ext_resource type="PackedScene" uid="uid://bgdeoydp3u6xp" path="res://scene/game_menu.tscn" id="13_ouubp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t7r1y"]
-texture = ExtResource("3_72slv")
+texture = ExtResource("3_6a4ne")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_74rvd"]
-texture = ExtResource("4_s7iu8")
+texture = ExtResource("4_k0ctb")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ii5f3"]
-texture = ExtResource("5_lnw73")
+texture = ExtResource("5_b0esh")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, -8, -8, 8, -8, 8, 8)
 
@@ -47,23 +47,23 @@ shadow_offset = Vector2(7, 7)
 
 [node name="Orig" type="Sprite2D" parent="." unique_id=972028210]
 position = Vector2(-2, -5)
-texture = ExtResource("1_037fa")
+texture = ExtResource("1_tyy6x")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1452878701]
 zoom = Vector2(2, 2)
 
-[node name="Osvaldo" parent="." unique_id=686732262 instance=ExtResource("2_7bybj")]
+[node name="Osvaldo" parent="." unique_id=686732262 instance=ExtResource("2_dr5ch")]
 position = Vector2(-221, -1)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1394119946]
-tile_map_data = PackedByteArray("AADw/wEAAgAAAAAAAADx/wEAAgAAAAAAAADy/wEAAgAAAAAAAADz/wEAAgAAAAAAAAANAAEAAgAAAAAAAAAOAAEAAgAAAAAAAAAPAAEAAgAAAAAAAAAQAAEAAgAAAAAAAAA=")
+tile_map_data = PackedByteArray("AADw/wEAAgAAAAAAAADx/wEAAgAAAAAAAADy/wEAAgAAAAAAAAANAAEAAgAAAAAAAAAOAAEAAgAAAAAAAAAPAAEAAgAAAAAAAAAQAAEAAgAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAgAAAAAAAAALAAEAAgAAAAAAAAAMAAEAAgAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAIAAAAAAAAAAAALAAIAAgAAAAAAAAAKAAIAAgAAAAAAAAAMAAIAAgAAAAAAAAANAAIAAgAAAAAAAAAOAAIAAgAAAAAAAAAPAAIAAgAAAAAAAAAOAAMAAgAAAAAAAAANAAMAAgAAAAAAAAAMAAMAAgAAAAAAAAALAAMAAgAAAAAAAAAKAAMAAgAAAAAAAAANAAQAAgAAAAAAAAAMAAQAAgAAAAAAAAALAAQAAgAAAAAAAAAKAAQAAgAAAAAAAADy/wIAAgAAAAAAAADx/wIAAgAAAAAAAADw/wIAAgAAAAAAAADw/wMAAgAAAAAAAADx/wMAAgAAAAAAAADz/wEAAgAAAAAAAAA=")
 tile_set = SubResource("TileSet_wq61u")
 
 [node name="Start" type="Sprite2D" parent="." unique_id=1941458266]
 position = Vector2(-236, -12)
-texture = ExtResource("6_rqs7d")
+texture = ExtResource("6_p34c2")
 
-[node name="Finish" parent="." unique_id=739381824 instance=ExtResource("7_q8i30")]
+[node name="Finish" parent="." unique_id=739381824 instance=ExtResource("7_aaofm")]
 position = Vector2(246, -16)
 
 [node name="Label1" type="Label" parent="." unique_id=744543905]
@@ -80,21 +80,21 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.25, 0.25)
 size_flags_horizontal = 4
-text = "Trata de llegar"
+text = "Impulsate"
 label_settings = SubResource("LabelSettings_genyd")
 horizontal_alignment = 1
 
 [node name="GameManager" type="Node" parent="." unique_id=915650460]
 unique_name_in_owner = true
-script = ExtResource("8_scx1u")
+script = ExtResource("8_h7plf")
 
-[node name="KillZoneBottom" parent="." unique_id=1319863359 instance=ExtResource("9_a6cho")]
+[node name="KillZoneBottom" parent="." unique_id=1319863359 instance=ExtResource("9_da1dw")]
 position = Vector2(94, 77)
 
-[node name="TwirlCanvas" parent="." unique_id=1695600432 node_paths=PackedStringArray("swirl_portals") instance=ExtResource("10_3mkmh")]
+[node name="TwirlCanvas" parent="." unique_id=1695600432 node_paths=PackedStringArray("swirl_portals") instance=ExtResource("10_j20h7")]
 swirl_portals = [NodePath("../SwirlPortalAtract")]
 
-[node name="SwirlPortalAtract" parent="." unique_id=372844943 node_paths=PackedStringArray("player") instance=ExtResource("11_037fa")]
+[node name="SwirlPortalAtract" parent="." unique_id=372844943 node_paths=PackedStringArray("player") instance=ExtResource("11_rwsa3")]
 position = Vector2(-80, -11)
 player = NodePath("../Osvaldo")
 force = 143.0
@@ -103,9 +103,9 @@ force2 = 0.075
 power_exp = -0.25
 effect_amount = 1.0
 
-[node name="TouchCanvasLayer" parent="." unique_id=1219658556 instance=ExtResource("12_eo0l0")]
+[node name="TouchCanvasLayer" parent="." unique_id=1219658556 instance=ExtResource("12_7w2b3")]
 
-[node name="GameMenu" parent="." unique_id=144385093 instance=ExtResource("13_2fcw8")]
+[node name="GameMenu" parent="." unique_id=144385093 instance=ExtResource("13_ouubp")]
 
 [connection signal="body_entered" from="Finish/Area2D" to="GameManager" method="_on_area_2d_body_entered"]
 
